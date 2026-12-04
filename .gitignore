@@ -1,0 +1,77 @@
+# ==============================
+# Dependencies and environments
+# ==============================
+node_modules/
+.venv/
+venv/
+env/
+drone/.venv/
+python/.venv/
+
+# ==============================
+# Python generated files
+# ==============================
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# ==============================
+# Frontend and build outputs
+# ==============================
+dist/
+release/
+.vite/
+*.tsbuildinfo
+
+# Generated documentation exports
+docs/*.pdf
+
+# ==============================
+# Secrets and local configuration
+# ==============================
+.env
+.env.*
+!.env.example
+drone/.env
+server/.env
+
+# Private TLS keys and certificates
+*.key
+*.crt
+*.cer
+*.pem
+certs/
+secrets/
+
+# ==============================
+# Runtime data and logs
+# ==============================
+*.log
+logs/
+captures/
+recordings/
+telemetry-data/
+*.sqlite
+*.db
+
+# ==============================
+# Editor and operating-system files
+# ==============================
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Temporary files
+# ==============================
+*.tmp
+*.temp
+*.swp
+*.swo
+~$*

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071115" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="AERIS AR" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>AERIS / Rescue AR Console</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">AERIS <span>/</span> RESCUE AR</div>
+            <div class="brand-subtitle">MULTI-DRONE SEARCH NETWORK</div>
+          </div>
+        </div>
+        <div class="topbar-center">
+          <div class="connection-pill"><span class="status-dot"></span><span id="connection-label">MESH ONLINE</span></div>
+          <div class="coordinate-readout" id="coordinate-readout">SITE 07 · 18.5204° N 73.8567° E</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="install-button" id="install-app" hidden>INSTALL APP</button>
+          <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound">◉</button>
+          <button class="operator-chip" id="operator-button"><span class="operator-avatar">RS</span><span>R. SHARMA</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-panel" aria-label="3D rescue viewport">
+          <div class="viewport-frame">
+            <video id="camera-feed" autoplay playsinline muted aria-label="Optional phone camera feed"></video>
+            <div id="ar-overlay" aria-live="polite"></div>
+            <div id="scene-root"></div>
+            <div class="viewport-scanline"></div>
+            <div class="viewport-vignette"></div>
+
+            <div class="hud hud-top-left">
+              <div class="hud-kicker"><span class="live-dot"></span> LIVE SPATIAL FEED</div>
+              <div class="hud-location">SECTOR 07 <span>/</span> EAST BLOCK</div>
+              <div class="hud-time" id="mission-clock">00:14:32</div>
+            </div>
+
+            <div class="hud hud-top-right">
+              <div class="hud-kicker">SENSOR FUSION <span class="signal-bars"><i></i><i></i><i></i><i></i></span></div>
+              <div class="hud-location">RGB · THERMAL · RF</div>
+              <div class="hud-time cyan" id="frame-rate">24 FPS</div>
+            </div>
+
+            <div class="viewport-reticle" aria-hidden="true"><span></span><span></span><span></span><span></span><b></b></div>
+
+            <div class="person-callout callout-regular" id="callout-regular">
+              <div class="callout-line"></div>
+              <div class="callout-card"><strong>PERSON P-014</strong><span>STATIONARY · 94%</span></div>
+            </div>
+            <div class="person-callout callout-signal" id="callout-signal">
+              <div class="callout-line"></div>
+              <div class="callout-card"><strong>RECEIVING SIGNAL · P-008</strong><span>HAND RAISED · 98%</span></div>
+            </div>
+
+            <div class="viewport-legend">
+              <div><span class="legend-swatch wall-swatch"></span><span>WALL / STRUCTURE</span></div>
+              <div><span class="legend-swatch person-swatch"></span><span>PERSON DETECTED</span></div>
+              <div><span class="legend-swatch signal-swatch"></span><span>RECEIVING SIGNAL</span></div>
+            </div>
+
+            <div class="viewport-controls">
+              <button class="control-button active" id="mode-ar" data-mode="ar"><span class="control-icon">⌖</span> AR VIEW</button>
+              <button class="control-button" id="mode-map" data-mode="map"><span class="control-icon">▦</span> MAP</button>
+              <button class="control-button camera-button" id="camera-toggle"><span class="control-icon">◉</span> CAMERA</button>
+              <div class="control-divider"></div>
+              <button class="round-control" id="zoom-out" aria-label="Zoom out">−</button>
+              <div class="zoom-value" id="zoom-value">1.0×</div>
+              <button class="round-control" id="zoom-in" aria-label="Zoom in">+</button>
+              <button class="round-control locate-button" id="locate-button" aria-label="Locate selected person">⌖</button>
+            </div>
+
+            <div class="viewport-status-bar">
+              <span><i class="status-dot"></i> STREAMING</span>
+              <span id="stream-source">3 DRONES / 6 FEEDS</span>
+              <span id="last-sync">SYNC 1.2s AGO</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector-panel">
+          <div class="panel-header">
+            <div>
+              <div class="section-label">MISSION CONTROL</div>
+              <h1>Rescue overview</h1>
+            </div>
+            <button class="panel-menu" aria-label="Open mission menu">•••</button>
+          </div>
+
+          <div class="mission-summary">
+            <div class="summary-main"><span class="summary-number" id="people-count">03</span><span class="summary-label">PEOPLE<br />LOCATED</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-main"><span class="summary-number cyan-text" id="drone-count">03</span><span class="summary-label">DRONES<br />ONLINE</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-main"><span class="summary-number amber-text" id="signal-count">01</span><span class="summary-label">SIGNAL<br />RECEIVERS</span></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-heading"><span>DRONE FLEET</span><button class="text-button" id="refresh-fleet">REFRESH <span>↻</span></button></div>
+            <div class="fleet-list" id="fleet-list"></div>
+          </div>
+
+          <div class="panel-section people-section">
+            <div class="section-heading"><span>PEOPLE DETECTED</span><span class="section-count" id="people-section-count">03 TRACKS</span></div>
+            <div class="people-list" id="people-list"></div>
+          </div>
+
+          <div class="panel-section signal-section">
+            <div class="section-heading"><span>ACTIVE SIGNAL</span><span class="priority-tag">PRIORITY 01</span></div>
+            <div class="signal-card" id="signal-card">
+              <div class="signal-card-icon"><span></span><span></span><span></span></div>
+              <div class="signal-card-copy"><strong>Waiting for live signal</strong><span>Connect a drone stream to populate this panel</span></div>
+              <button class="mini-arrow" id="focus-signal" aria-label="Focus active signal">↗</button>
+            </div>
+          </div>
+
+          <div class="panel-footer"><span>MODEL <b>POSE-RESCUE 1.4</b></span><span>LATENCY <b id="latency">184ms</b></span></div>
+        </aside>
+      </main>
+
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "AERIS Rescue AR",
+  "short_name": "AERIS AR",
+  "description": "Live multi-drone rescue telemetry and geographic AR person highlighting.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#061114",
+  "theme_color": "#071115",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
